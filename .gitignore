@@ -205,3 +205,17 @@ cython_debug/
 marimo/_static/
 marimo/_lsp/
 __marimo__/
+
+# FinAlly project
+# SQLite database (runtime artifact, volume-mounted)
+db/finally.db
+db/finally.db-shm
+db/finally.db-wal
+
+# Frontend build output
+frontend/.next/
+frontend/out/
+frontend/node_modules/
+
+# Docker
+.dockerignore
