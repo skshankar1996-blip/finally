@@ -1,62 +1,63 @@
 # FinAlly — AI Trading Workstation
 
-A visually stunning AI-powered trading workstation that streams live market data, simulates portfolio trading, and integrates an LLM chat assistant that can analyze positions and execute trades via natural language.
+A Bloomberg-inspired trading terminal that streams live market data, simulates portfolio trading, and integrates an LLM chat assistant that can analyze positions and execute trades via natural language.
 
 Built entirely by coding agents as a capstone project for an agentic AI coding course.
 
 ## Features
 
-- **Live price streaming** via SSE with green/red flash animations
+- **Live price streaming** via SSE with green/red flash animations and sparklines
 - **Simulated portfolio** — $10k virtual cash, market orders, instant fills
 - **Portfolio visualizations** — heatmap (treemap), P&L chart, positions table
 - **AI chat assistant** — analyzes holdings, suggests and auto-executes trades
-- **Watchlist management** — track tickers manually or via AI
-- **Dark terminal aesthetic** — Bloomberg-inspired, data-dense layout
+- **Watchlist management** — add/remove tickers manually or via AI
 
-## Architecture
+## Stack
 
-Single Docker container serving everything on port 8000:
+Single Docker container on port 8000:
 
-- **Frontend**: Next.js (static export) with TypeScript and Tailwind CSS
-- **Backend**: FastAPI (Python/uv) with SSE streaming
-- **Database**: SQLite with lazy initialization
-- **AI**: LiteLLM → OpenRouter (Cerebras inference) with structured outputs
-- **Market data**: Built-in GBM simulator (default) or Massive API (optional)
+| Layer | Tech |
+|---|---|
+| Frontend | Next.js static export, TypeScript, Tailwind CSS |
+| Backend | FastAPI (Python/uv), SSE streaming |
+| Database | SQLite, lazy-initialized |
+| AI | LiteLLM → OpenRouter (Cerebras) with structured outputs |
+| Market data | GBM simulator (default) or Massive/Polygon API |
 
 ## Quick Start
 
 ```bash
-# Clone and configure
 cp .env.example .env
-# Add your OPENROUTER_API_KEY to .env
+# Add OPENROUTER_API_KEY to .env
 
-# Run with Docker
 docker build -t finally .
 docker run -v finally-data:/app/db -p 8000:8000 --env-file .env finally
-
 # Open http://localhost:8000
+```
+
+Or use the helper scripts:
+
+```bash
+./scripts/start_mac.sh   # macOS/Linux
+.\scripts\start_windows.ps1  # Windows
 ```
 
 ## Environment Variables
 
 | Variable | Required | Description |
 |---|---|---|
-| `OPENROUTER_API_KEY` | Yes | OpenRouter API key for AI chat |
-| `MASSIVE_API_KEY` | No | Massive (Polygon.io) key for real market data; omit to use simulator |
-| `LLM_MOCK` | No | Set `true` for deterministic mock LLM responses (testing) |
+| `OPENROUTER_API_KEY` | Yes | OpenRouter key for AI chat |
+| `MASSIVE_API_KEY` | No | Polygon.io key for real market data (omit to use simulator) |
+| `LLM_MOCK` | No | `true` for deterministic mock responses (CI/testing) |
 
 ## Project Structure
 
 ```
 finally/
-├── frontend/    # Next.js static export
-├── backend/     # FastAPI uv project
-├── planning/    # Project documentation and agent contracts
+├── frontend/    # Next.js app
+├── backend/     # FastAPI app + SQLite schema
+├── scripts/     # Docker start/stop helpers
 ├── test/        # Playwright E2E tests
-├── db/          # SQLite volume mount (runtime)
-└── scripts/     # Start/stop helpers
+├── planning/    # Spec and agent contracts
+└── db/          # SQLite volume mount (runtime only)
 ```
-
-## License
-
-See [LICENSE](LICENSE).
