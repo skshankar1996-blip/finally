@@ -19,10 +19,10 @@ if [ "$BUILD" = "true" ] || ! docker image inspect "$IMAGE_NAME" &>/dev/null; th
     docker build -t "$IMAGE_NAME" .
 fi
 
-# Stop existing container if running
-if docker ps -q -f name="$CONTAINER_NAME" | grep -q .; then
-    echo "Stopping existing container..."
-    docker stop "$CONTAINER_NAME" && docker rm "$CONTAINER_NAME"
+# Remove existing container if it exists (running or stopped)
+if docker ps -aq -f name="^${CONTAINER_NAME}$" | grep -q .; then
+    echo "Removing existing container..."
+    docker rm -f "$CONTAINER_NAME"
 fi
 
 # Run
